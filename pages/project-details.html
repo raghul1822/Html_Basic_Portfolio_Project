@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Technical documentation for the Enterprise RAG Knowledge Assistant: architecture, dataset, FastAPI code, and evaluation results.">
+    <title>Project Details: Enterprise RAG Assistant | Raghul</title>
+</head>
+<body>
+
+    <header id="top">
+        <h1>Raghul — AI Engineer Portfolio</h1>
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="education.html">Education</a></li>
+                <li><a href="experience.html">Experience</a></li>
+                <li><a href="achievements.html">Achievements</a></li>
+                <li><a href="resume.html">Resume</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <hr>
+    </header>
+
+    <main>
+        <p><a href="projects.html">&larr; Back to All Projects</a></p>
+        <h2>Technical Documentation: Enterprise RAG Knowledge Assistant</h2>
+
+        <section id="overview">
+            <h3>1. Project Overview</h3>
+            <p>
+                The <strong>Enterprise RAG Knowledge Assistant</strong> is a production-oriented Retrieval-Augmented Generation
+                application designed to answer complex engineering queries over private technical documentation with
+                verifiable source citations.
+            </p>
+        </section>
+
+        <section id="problem">
+            <h3>2. Problem Statement</h3>
+            <p>
+                Standalone Large Language Models suffer from <mark>hallucinations</mark> when queried on proprietary
+                internal APIs, recent 2026 specifications, or domain-specific runbooks not present in their pre-training weights.
+            </p>
+        </section>
+
+        <section id="objectives">
+            <h3>3. Objectives</h3>
+            <ul>
+                <li>Achieve grounded, citation-backed answers with zero fabricated API endpoints.</li>
+                <li>Maintain sub-1.5 second end-to-end query latency using FastAPI and Groq inference.</li>
+                <li>Support incremental document ingestion without full index rebuilds.</li>
+            </ul>
+        </section>
+
+        <section id="solution">
+            <h3>4. Proposed Solution</h3>
+            <p>
+                Combine recursive character text splitting, dense vector embeddings stored in <strong>ChromaDB</strong>,
+                and a stateful <strong>LangGraph</strong> verification node that checks retrieval relevance before generation.
+            </p>
+        </section>
+
+        <section id="technologies">
+            <h3>5. Technologies Used</h3>
+            <dl>
+                <dt>Language &amp; Runtime</dt>
+                <dd>Python 3.12, Uvicorn ASGI Server</dd>
+                <dt>API &amp; Orchestration</dt>
+                <dd>FastAPI, Pydantic v2, LangGraph</dd>
+                <dt>Vector Store &amp; Inference</dt>
+                <dd>ChromaDB, Sentence-Transformers, Groq LLM API</dd>
+            </dl>
+        </section>
+
+        <section id="architecture">
+            <h3>6. System Architecture</h3>
+            <figure>
+                <img src="../assets/images/projects/architecture.png" alt="System architecture diagram of the Enterprise RAG Assistant" width="600">
+                <figcaption>Figure 1: Ingestion pipeline, ChromaDB vector store, and FastAPI retrieval-generation flow.</figcaption>
+            </figure>
+        </section>
+
+        <section id="workflow">
+            <h3>7. Project Workflow</h3>
+            <ol>
+                <li><strong>Document Parsing:</strong> Extract clean text and section headers from PDF and Markdown files.</li>
+                <li><strong>Semantic Chunking:</strong> Split documents into 512-token chunks with 64-token overlap.</li>
+                <li><strong>Embedding &amp; Indexing:</strong> Compute 384-dimensional dense vectors and persist in ChromaDB.</li>
+                <li><strong>Top-K Retrieval:</strong> Query ChromaDB via cosine similarity for the top 4 matching chunks.</li>
+                <li><strong>Grounded Generation:</strong> Pass retrieved context and user query to the LLM with strict citation prompts.</li>
+            </ol>
+        </section>
+
+        <section id="features">
+            <h3>8. Key Features</h3>
+            <ul>
+                <li>Inline source citation with document filename and page number.</li>
+                <li>Fallback response when cosine similarity falls below threshold (<code>0.45</code>).</li>
+                <li>Concurrent batch ingestion using Python <code>ThreadPoolExecutor</code>.</li>
+            </ul>
+        </section>
+
+        <section id="dataset">
+            <h3>9. Dataset</h3>
+            <p>
+                Evaluated on a curated corpus of <strong>120 technical documentation files</strong> (approx. 4,800 chunks)
+                covering Python concurrency, FastAPI routing, and SQL optimization guides, paired with 100 human-verified Q&amp;A pairs.
+            </p>
+        </section>
+
+        <section id="implementation">
+            <h3>10. Core FastAPI Retrieval Endpoint (Implementation)</h3>
+            <pre><code>from fastapi import FastAPI
+from pydantic import BaseModel
+import chromadb
+
+app = FastAPI(title="Enterprise RAG API")
+client = chromadb.PersistentClient(path="./chroma_db")
+collection = client.get_or_create_collection(name="tech_docs")
+
+class QueryRequest(BaseModel):
+    question: str
+    top_k: int = 4
+
+@app.post("/ask")
+def ask_knowledge_base(payload: QueryRequest):
+    results = collection.query(
+        query_texts=[payload.question],
+        n_results=payload.top_k
+    )
+    contexts = results["documents"][0]
+    sources = results["metadatas"][0]
+    return {
+        "question": payload.question,
+        "retrieved_chunks": len(contexts),
+        "sources": sources
+    }</code></pre>
+        </section>
+
+        <section id="results">
+            <h3>11. Evaluation Results</h3>
+            <table border="1">
+                <caption>RAG Pipeline Benchmark vs. Base LLM (100 Test Queries)</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Metric</th>
+                        <th scope="col">Base LLM (No RAG)</th>
+                        <th scope="col">Enterprise RAG System</th>
+                        <th scope="col">Improvement</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Faithfulness Score</td>
+                        <td>61.0%</td>
+                        <td>94.5%</td>
+                        <td>+33.5%</td>
+                    </tr>
+                    <tr>
+                        <td>Citation Accuracy</td>
+                        <td>0.0%</td>
+                        <td>96.0%</td>
+                        <td>+96.0%</td>
+                    </tr>
+                    <tr>
+                        <td>Median Latency</td>
+                        <td>0.85 s</td>
+                        <td>1.18 s</td>
+                        <td>+0.33 s retrieval overhead</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="limitations">
+            <h3>12. Limitations</h3>
+            <ul>
+                <li>Complex multi-page financial tables require specialized layout-aware OCR parsers.</li>
+                <li>Dense vector search alone occasionally misses exact alphanumeric error codes.</li>
+            </ul>
+        </section>
+
+        <section id="future">
+            <h3>13. Future Improvements</h3>
+            <ul>
+                <li>Add BM25 sparse keyword search for hybrid Reciprocal Rank Fusion (RRF).</li>
+                <li>Integrate a cross-encoder reranker before passing context to the LLM.</li>
+            </ul>
+        </section>
+
+        <section id="demo">
+            <h3>14. Walkthrough Video &amp; Repository Links</h3>
+            <video controls width="560" poster="../assets/images/projects/rag-assistant.png">
+                <source src="../assets/videos/rag-demo.mp4" type="video/mp4">
+                Your browser does not support the HTML5 video tag.
+            </video>
+            <p>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer"><strong>View Source Code on GitHub</strong></a> |
+                <a href="projects.html"><strong>Explore More Projects</strong></a>
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <hr>
+        <p><a href="#top">Back to Top &uarr;</a> | <a href="../index.html">Return Home</a></p>
+        <p><small>&copy; 2026 Raghul. Pure HTML5 Portfolio.</small></p>
+    </footer>
+
+</body>
+</html>

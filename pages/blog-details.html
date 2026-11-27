@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Technical deep dive on Retrieval-Augmented Generation (RAG) architecture, chunking strategies, and ChromaDB retrieval.">
+    <title>How RAG Eliminates LLM Hallucinations | Raghul's Blog</title>
+</head>
+<body>
+
+    <header id="top">
+        <h1>Raghul — AI Engineer Portfolio</h1>
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="education.html">Education</a></li>
+                <li><a href="experience.html">Experience</a></li>
+                <li><a href="achievements.html">Achievements</a></li>
+                <li><a href="resume.html">Resume</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <hr>
+    </header>
+
+    <main>
+        <p><a href="blog.html">&larr; Back to All Articles</a></p>
+
+        <article>
+            <header>
+                <h2>How Retrieval-Augmented Generation (RAG) Eliminates LLM Hallucinations</h2>
+                <p>
+                    <strong>Author:</strong> Raghul (B.E. Computer Science Engineering) |
+                    <strong>Published:</strong> <time datetime="2026-10-18">October 18, 2026</time> |
+                    <strong>Category:</strong> Generative AI &amp; Vector Databases
+                </p>
+                <hr>
+            </header>
+
+            <section id="intro">
+                <h3>1. Why Large Language Models Hallucinate</h3>
+                <p>
+                    Large Language Models generate text by predicting the next most probable token based on patterns
+                    learned during pre-training. When asked about private company runbooks or post-cutoff events,
+                    an ungrounded model generates plausible-sounding but factually false statements.
+                </p>
+                <blockquote>
+                    <p>
+                        &ldquo;Parametric memory stores compressed statistical patterns; non-parametric vector memory
+                        stores verifiable, updatable facts.&rdquo;
+                    </p>
+                    <footer>&mdash; <cite>Retrieval-Augmented Generation Engineering Notes (2026)</cite></footer>
+                </blockquote>
+            </section>
+
+            <section id="architecture-breakdown">
+                <h3>2. The Two-Stage RAG Pipeline</h3>
+                <figure>
+                    <img src="../assets/images/projects/architecture.png" alt="Two-stage RAG ingestion and retrieval architecture" width="560">
+                    <figcaption>Offline document indexing paired with real-time cosine similarity retrieval.</figcaption>
+                </figure>
+                <ol>
+                    <li><strong>Offline Indexing:</strong> Split documents into semantic chunks, compute dense embeddings, and store them in ChromaDB.</li>
+                    <li><strong>Runtime Retrieval &amp; Synthesis:</strong> Embed the user query, retrieve the top-K chunks, and instruct the LLM to answer strictly from that context.</li>
+                </ol>
+            </section>
+
+            <section id="code-example">
+                <h3>3. Minimal ChromaDB Indexing Example</h3>
+                <pre><code>import chromadb
+
+client = chromadb.Client()
+collection = client.create_collection(name="engineering_notes")
+
+collection.add(
+    documents=[
+        "FastAPI uses Pydantic v2 for automatic request validation.",
+        "ChromaDB computes cosine similarity over dense embeddings."
+    ],
+    ids=["doc_1", "doc_2"]
+)
+
+results = collection.query(
+    query_texts=["How does FastAPI validate requests?"],
+    n_results=1
+)
+print(results["documents"][0])</code></pre>
+            </section>
+
+            <section id="references">
+                <h3>4. References</h3>
+                <ul>
+                    <li>Lewis et al., <cite>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</cite> (NeurIPS).</li>
+                    <li>ChromaDB Official Documentation — Vector Embeddings &amp; Distance Metrics.</li>
+                </ul>
+            </section>
+        </article>
+
+        <hr>
+
+        <aside aria-label="Related articles">
+            <h3>Related Articles</h3>
+            <ul>
+                <li><a href="blog.html#ml-articles">TF-IDF vs. Dense Transformer Embeddings: When to Use Which</a></li>
+                <li><a href="blog.html#python-articles">Understanding the Python GIL, Race Conditions, and ThreadPoolExecutor</a></li>
+            </ul>
+        </aside>
+    </main>
+
+    <footer>
+        <hr>
+        <p><a href="#top">Back to Top &uarr;</a> | <a href="blog.html">Back to Blog</a> | <a href="../index.html">Return Home</a></p>
+        <p><small>&copy; 2026 Raghul. Pure HTML5 Portfolio.</small></p>
+    </footer>
+
+</body>
+</html>
