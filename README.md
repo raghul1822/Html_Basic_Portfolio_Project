@@ -12,16 +12,16 @@ This project demonstrates end-to-end mastery of native HTML5 document architectu
 
 ---
 
-## ✨ Key Highlights
+## Key Highlights
 
-- 🧱 **100% Pure HTML5:** Every layout, navigation system, accordion, progress meter, and form control relies strictly on native browser rendering and HTML5 standards.
-- 🗂️ **15-Page Multi-Directory Architecture:** Clean separation between the root landing page (`index.html`) and 14 structured subpages (`pages/`).
-- ♿ **Accessibility & SEO First:** Proper heading hierarchy (`<h1>`–`<h6>`), semantic landmarks (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>`), ARIA attributes, descriptive `<alt>` text, and `<meta>` tags.
-- ⚡ **Zero Dependencies:** Runs directly in any modern web browser with no build tools, bundlers, or external libraries.
+- **100% Pure HTML5:** Every layout, navigation system, accordion, progress meter, and form control relies strictly on native browser rendering and HTML5 standards.
+- **15-Page Multi-Directory Architecture:** Clean separation between the root landing page (`index.html`) and 14 structured subpages (`pages/`).
+- **Accessibility & SEO First:** Proper heading hierarchy (`<h1>`–`<h6>`), semantic landmarks (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>`), ARIA attributes, descriptive `<alt>` text, and `<meta>` tags.
+- **Zero Dependencies:** Runs directly in any modern web browser with no build tools, bundlers, or external libraries.
 
 ---
 
-## 🗺️ Sitemap & Pages Overview
+## Sitemap & Pages Overview
 
 | # | Page | File Path | Core HTML5 Concepts Implemented |
 | :--- | :--- | :--- | :--- |
@@ -43,13 +43,13 @@ This project demonstrates end-to-end mastery of native HTML5 document architectu
 
 ---
 
-## 📁 Project Folder Structure
+## Project Folder Structure
 
 ```text
 ai-engineer-html-portfolio/
 │
-├── 📄 index.html
-├── 📘 README.md
+├── index.html
+├── README.md
 │
 ├── 📂 pages/
 │   ├── about.html
@@ -68,10 +68,10 @@ ai-engineer-html-portfolio/
 │   └── 404.html
 │
 └── 📂 assets/
-    ├── 🖼️ images/
+    ├── images/
     │   ├── profile.png
     │   ├── projects/
     │   └── certificates/
-    ├── 🎬 videos/
-    └── 📑 documents/
-        └── resume.pdf
+    ├── videos/
+    └── documents/
+    └── resume.pdf
