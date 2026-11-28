@@ -51,7 +51,7 @@ ai-engineer-html-portfolio/
 ├── index.html
 ├── README.md
 │
-├── 📂 pages/
+├── pages/
 │   ├── about.html
 │   ├── skills.html
 │   ├── projects.html
@@ -67,7 +67,7 @@ ai-engineer-html-portfolio/
 │   ├── gallery.html
 │   └── 404.html
 │
-└── 📂 assets/
+└── assets/
     ├── images/
     │   ├── profile.png
     │   ├── projects/
