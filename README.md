@@ -1,10 +1,10 @@
-# 🤖 AI Engineer Portfolio — Pure HTML5 Edition
+# AI Engineer Portfolio — HTML5 Edition
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS-0%25-lightgrey?style=for-the-badge)
-![JavaScript](https://img.shields.io/badge/JavaScript-0%25-lightgrey?style=for-the-badge)
-![Pages](https://img.shields.io/badge/Pages-15-blue?style=for-the-badge)
-![W3C Valid](https://img.shields.io/badge/W3C-HTML5_Valid-success?style=for-the-badge)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-0%25-1572B6?style=flat&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-0%25-F7DF1E?style=flat&logo=javascript&logoColor=black)
+![Pages](https://img.shields.io/badge/Pages-15-blue?style=flat&logo=readthedocs&logoColor=white)
+![W3C Valid](https://img.shields.io/badge/W3C-HTML5_Valid-success?style=flat&logo=w3c&logoColor=white)
 
 A complete, **15-page multi-page personal portfolio website** engineered exclusively with **semantic HTML5**—built with **zero CSS**, **zero JavaScript**, and **zero external frontend frameworks**.
 
